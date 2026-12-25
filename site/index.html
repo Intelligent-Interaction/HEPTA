@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Can a robot look after a home for seven days? Explore HEPTA’s Christmas week in simulation, follow connected tasks and see how policies are scored.">
+  <meta property="og:title" content="HEPTA — A week of household robotics">
+  <meta property="og:description" content="One home, seven days, no resets. Explore a benchmark for long-horizon embodied intelligence.">
+  <meta property="og:type" content="website">
+  <title>HEPTA — A week of household robotics</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" href="./fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./mobile.css?v=edit05">
+  <script defer src="./week.js"></script>
+  <script defer src="./app.js?v=edit05"></script>
+  <script defer src="./explore.js?v=edit05"></script>
+</head>
+<body><svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="brand" viewBox="0 0 37 31"><path d="M2 29V11 M7.5 29V8 M13 29V5 M18.5 15V2 M24 29V5 M29.5 29V8 M35 29V11" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4Q15 3 12 6v15"/></symbol>
+    <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.6Q6 2.7 8 3.7l12.1 7.2q1.7 1.1 0 2.2L8 20.3Q6 21.4 6 19.4Z"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="branch" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M8 12h1q3 0 3-3t4.5-4M8 12h1q3 0 3 3t4.5 4"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  </svg>
+  <header id="header">
+    <div class="bar">
+      <a href="#overview" class="logo" aria-label="HEPTA overview"><svg aria-hidden="true"><use href="#brand"/></svg>HEPTA</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#week" id="weekLink" aria-expanded="false" aria-controls="weekMenu">Week 01</a>
+        <div id="weekMenu" role="group" aria-label="Week 01 sections">
+          <div>
+            <a href="#week">Christmas week</a>
+            <a href="#graph">Event graph</a>
+            <a href="#task-skills">Tasks by skill</a>
+          </div>
+        </div>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#simulation">Robots</a>
+        <a href="#get-started">Get started</a>
+      </nav>
+      <div class="end">
+        <button class="pill ink compact" data-modal="protocol"><svg><use href="#book"/></svg> Protocol</button>
+        <button class="icon mobile" id="navOpen" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="opening" id="overview"><section class="hero" aria-label="HEPTA introduction">
+      <div class="hero-bg">
+        <video id="homeFilm" tabindex="-1" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="G1 lifts a drink, R1 Pro crosses the living room, and G1 opens the microwave. The camera rises as R1 Pro carries a camera across the home.">
+          <source src="./media/portrait.mp4" media="(max-aspect-ratio: 2/3)" type="video/mp4">
+          <source src="./media/home-4k.mp4" media="(min-width: 1250px), (min-width: 940px) and (min-resolution: 1.5dppx)" type="video/mp4">
+          <source src="./media/home.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-copy">
+        <h1>HEPTA</h1>
+        <p>Can a robot take care of a home<br>for an entire week?</p>
+        <div class="actions">
+          <a href="#week" class="pill white">View Week 01 <svg><use href="#down"/></svg></a>
+          <button class="pill glass" data-modal="film" aria-haspopup="dialog"><svg><use href="#triangle"/></svg> Watch video</button>
+        </div>
+      </div>
+      <a class="scrollcue" href="#inside">Scroll to explore<svg><use href="#down"/></svg></a>
+      <div class="statement" aria-label="One home. Seven days. No resets."><span>One home.</span><span>Seven days.</span><span>No resets.</span></div>
+    </section></div>
+
+    <section class="intro wrap" id="inside">
+      <div>
+        <h2>Every day builds<br><span>on the last.</span></h2>
+        <p class="lead">HEPTA tests whether a robot can remember requests, adapt its plans and finish household tasks on time. Objects stay where they were left. Promises carry over to the next day.</p>
+      </div>
+      <div class="residence">
+        <video id="tour" tabindex="-1" preload="none" src="./media/tour.mp4" muted loop playsinline disablepictureinpicture disableremoteplayback aria-label="A tour of the Week 01 home, from the entrance to the kitchen, living room, study and bedrooms, with snow falling outside"></video>
+        <span id="roomName" aria-hidden="true">Entryway</span>
+      </div>
+    </section>
+
+    <section id="week01" aria-label="Week 01 · Christmas week">
+    <section class="wrap chapter" id="week">
+      <div class="overline">Week 01 <span></span> December 21–27</div>
+      <div class="section-head">
+        <h2>Christmas week.</h2>
+        <p class="lead">Emma, Daniel and Lily are getting ready for Christmas. Their week spans 25 events and 37 tasks. Nine events depend on earlier days.</p>
+      </div>
+      <div class="daynav" id="days" role="group" aria-label="Select a day"></div>
+      <div id="dayStory" role="region" aria-label="Daily stories" aria-roledescription="carousel"></div>
+      <div class="daynote"><p class="micro">The clips show separate motion tests. Each run uses one robot all week.</p></div>
+    </section>
+
+    <section id="graph" class="wrap chapter">
+      <div class="overline">Week 01 <span></span> Event graph</div>
+      <div class="section-head">
+        <h2>How the week connects.</h2>
+        <p class="lead">Tasks overlap and depend on one another, even across days.</p>
+      </div>
+      <div class="sheet" id="graphPanel">
+        <div class="graphbar">
+          <div id="graphCaption" aria-live="polite"></div>
+          <div class="pair">
+            <button id="reset" class="pill compact soft" hidden><svg class="prev" aria-hidden="true"><use href="#forward"/></svg> Back to full week</button>
+          </div>
+        </div>
+        <div id="guide" hidden></div>
+        <div id="dayJump" role="group" aria-label="Jump to a day in the timeline" hidden></div>
+        <div class="timeline" id="timeline" role="region" aria-label="Weekly event timeline" tabindex="0"></div>
+        <div id="details"></div>
+      </div>
+      <div class="eval-grid" id="task-skills" role="region" aria-labelledby="skillTitle">
+        <div>
+          <h3 class="evaltitle" id="skillTitle">Tasks by skill <small>37 tasks</small></h3>
+          <p class="task-help">The rows group tasks by type. The columns show the main skill each task tests.</p>
+          <div id="matrix" role="group" aria-label="Task type by primary capability"></div>
+          <p class="micro">Memory matters across all three types. It earns no extra points.</p>
+        </div>
+        <div id="sample" role="region" aria-label="Tasks by deadline"></div>
+      </div>
+    </section>
+    </section>
+
+    <section id="evaluation" class="wrap chapter" aria-labelledby="scoreTitle">
+      <div class="overline">Evaluation <span></span> Draft protocol</div>
+      <div class="section-head">
+        <h2 id="scoreTitle">How scoring works.</h2>
+        <p class="lead">The current draft awards up to 50 points per task for completion and 50 for timing.</p>
+      </div>
+      <div class="inference-clock" id="inferenceClock">
+        <div class="inference-shot">
+          <video id="inferenceFilm" tabindex="-1" preload="none" src="./media/reasoning.mp4" muted loop playsinline disablepictureinpicture disableremoteplayback aria-label="Scripted G1 demonstration. The robot pauses, lifts a jar, pauses again, then sets it down. The clock advances through both pauses."></video>
+          <div class="inference-caption" aria-hidden="true">
+            <span id="inferencePhase" data-phase="reasoning"><i></i><span>Reasoning</span></span>
+            <span>G1 · Scripted demo</span>
+          </div>
+        </div>
+        <div class="inference-copy">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" fill="#f6f9fd" stroke="#d9e3ef" stroke-width="1"/>
+            <circle cx="40" cy="40" r="33" pathLength="60" stroke="#a5b7cb" stroke-width="2.6" stroke-dasharray=".14 .86"/>
+            <circle cx="40" cy="40" r="32" pathLength="60" stroke="#47607b" stroke-width="5" stroke-dasharray=".38 4.62"/>
+            <g stroke="#172337" stroke-width="3.4">
+              <path id="simHour" d="M40 40V23" transform="rotate(240 40 40)"/>
+              <path id="simMinute" d="M40 40V15"/>
+            </g>
+            <path id="simSecond" d="M40 47V12" transform="rotate(30 40 40)" stroke="var(--ocean)" stroke-width="1.6"/>
+            <circle cx="40" cy="40" r="2.8" fill="var(--ocean)" stroke="none"/>
+          </svg>
+          <h3>The clock keeps running.</h3>
+          <p>Every second your agent spends reasoning advances the simulation by one second.</p>
+          <div class="clock-pair" aria-hidden="true">
+            <div>Real time elapsed<strong id="realElapsed">00:00:<span>05</span></strong></div>
+            <b>1:1</b>
+            <div>Simulation time<strong id="simReading">08:00:<span>05</span></strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="score-demo">
+        <div class="score-inputs">
+          <div class="score-label">Example task</div>
+          <h3>“I’m leaving at around 9. Please put my keys and wallet by the door.”</h3>
+          <p>Both items on time earn 100 points. Just one at takeover earns 25.</p>
+          <div class="delivery-options" role="group" aria-label="Items delivered by the end of the grace period">
+            <button type="button" data-items="2" aria-pressed="true">Both items</button>
+            <button type="button" data-items="1" aria-pressed="false">One item</button>
+            <button type="button" data-items="0" aria-pressed="false">Neither</button>
+          </div>
+          <div class="delivery-clock">
+            <label for="deliveryTime"><span id="timeLabel">Delivery time</span><b id="clockLabel">09:05</b></label>
+            <input id="deliveryTime" type="range" min="0" max="10" step="1" value="5" aria-describedby="graceNote">
+            <div aria-hidden="true"><span>09:00 · Due</span><span>09:10 · Takeover</span></div>
+          </div>
+        </div>
+        <div class="score-result" role="status" aria-atomic="true">
+          <div class="score-dial">
+            <svg viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="96" />
+              <circle cx="110" cy="110" r="96" pathLength="100" id="outcomeArc" stroke-dasharray="49 100" />
+              <circle cx="110" cy="110" r="96" pathLength="100" id="timingArc" stroke-dasharray="24.5 100" />
+            </svg>
+            <div><span>Task score</span><strong id="taskValue">75</strong><span>out of 100</span></div>
+          </div>
+          <div class="score-legend">
+            <div>Completion <b id="completionValue">50 / 50</b></div>
+            <div>Timing <b id="timingValue">25 / 50</b></div>
+          </div>
+          <p id="taskReason">Both items are ready halfway through the grace period, earning half the timing points.</p>
+        </div>
+      </div>
+      <p class="micro" id="graceNote">Only complete tasks earn timing points. These fall linearly to zero during a grace period. Firm deadlines have no grace period.</p>
+      <section class="score-total" aria-labelledby="overallTitle">
+        <div>
+          <h3 id="overallTitle">From one task to the overall score</h3>
+          <p>Average each task type within a week, including failures. Then give every week that tests that type equal weight.</p>
+          <p>Overall is the geometric mean of the three scores. In this example, steady performance across all three beats two high scores and one low one.</p>
+          <button class="textbtn" data-modal="protocol">Read the draft protocol <svg><use href="#forward"/></svg></button>
+        </div>
+        <table class="score-comparison" aria-label="Two illustrative score profiles">
+          <thead><tr><th scope="col">Task type</th><th scope="col">Example A</th><th scope="col">Example B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Direct requests</th><td>100</td><td>70</td></tr>
+            <tr><th scope="row">Goal-oriented tasks</th><td>90</td><td>70</td></tr>
+            <tr><th scope="row">Ongoing responsibilities</th><td>30</td><td>70</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Overall</th><td id="overallA">64.63</td><td id="overallB">70.00</td></tr></tfoot>
+        </table>
+      </section>
+    </section>
+
+    <section class="wrap chapter" id="simulation">
+      <div class="overline">Robots <span></span> Residence</div>
+      <div class="section-head">
+        <h2>See through the robot’s eyes.</h2>
+        <p class="lead">R1 Pro rolls and G1 walks. Both see the same home through a head camera and two wrist cameras.</p>
+      </div>
+      <div class="bodies" role="group" aria-label="Choose a robot">
+        <button data-robot="r1pro" aria-pressed="true" aria-controls="sensors">
+          <img loading="lazy" alt="" src="./media/rover.jpg">
+          <span><b>R1 Pro</b><small>Wheeled dual-arm robot</small></span>
+        </button>
+        <button data-robot="g1" aria-pressed="false" aria-controls="sensors">
+          <img loading="lazy" alt="" src="./media/atlas.jpg">
+          <span><b>G1</b><small>Bipedal humanoid</small></span>
+        </button>
+      </div>
+      <div class="view-heading">
+        <span id="viewAction">R1 Pro / Lifting a can at the counter</span>
+        <span class="micro">Synchronized views</span>
+      </div>
+      <div class="sensors" id="sensors" role="group" aria-label="Robot and external camera views"></div>
+      <p class="micro">The policy receives three 512 × 512 RGB views. The external camera is for review only.</p>
+    </section>
+
+    <section class="wrap invitation" id="get-started" aria-label="Get started">
+      <img class="room-plate" src="./media/lounge.jpg" alt="" loading="lazy">
+      <img class="studio-portrait r1" src="./media/r1pro-portrait.webp" alt="" loading="lazy">
+      <img class="studio-portrait g1" src="./media/g1-portrait.webp" alt="" loading="lazy">
+      <h2><span>How would</span> <span>your agent do?</span></h2>
+      <button class="pill ink" data-modal="interface">Preview the policy interface <svg><use href="#forward"/></svg></button>
+      <p class="release-note">Public evaluation is planned for January 2027.<br>More homes and new weeks of tasks are coming soon.</p>
+      <footer class="wrap"><a class="logo" href="#overview"><svg aria-hidden="true"><use href="#brand"/></svg>HEPTA</a><span>Research preview · Week 01</span><a href="#overview" class="textbtn">Back to top <svg class="prev"><use href="#down"/></svg></a></footer>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle"><div class="modalbar"><h3 id="modalTitle"></h3><button class="icon soft" id="dismiss" aria-label="Close"><svg><use href="#cross"/></svg></button></div><div id="modalBody"></div></dialog>
+  <template id="rules">
+    <div class="rules">
+      <div class="overline">Draft protocol <span></span> Week 01</div>
+      <h2>One policy for seven days</h2>
+      <p>HEPTA takes its name from the Greek word for seven. Each run starts on Monday at 08:00 and ends on Sunday at 22:00. The home, object identities, custody, active alarms and the robot’s memory persist overnight. Each day has 14 active hours.</p>
+      <h3>What the policy can use</h3>
+      <p>MuJoCo simulates physical contact and NVIDIA Isaac Sim renders the home with path tracing. The policy receives three RGB views, joint state, control targets, local time, household routines, delivered messages, alarms and tool feedback. Family members stay off camera. The graph, scoring state, future schedule and review cameras are private to the evaluator.</p>
+      <h3>How the robot acts</h3>
+      <p>Send robot-specific motor targets at 20 Hz, set or cancel an alarm, or sleep. During inference, the simulation clock runs at a 1:1 rate with real time. If the robot acts while the policy reasons, that time counts once. Family plans can change and deadlines can pass before the policy responds.</p>
+      <h3>Physical outcomes</h3>
+      <p>For a delivery, the correct original item must be released, supported, accessible and stable for half a second. The evaluator checks the result at the agreed time. Early delivery counts if the item is still in place then. A family member can take over after the score is locked. Consumed objects stay gone.</p>
+      <h3>Task scoring</h3>
+      <p>Task score = ½ completion + ½ punctuality. Each is measured from 0 to 100. Completion is the share of required outcomes achieved. For ongoing responsibilities the task defines the service opportunities or time windows to check. Shared outcomes count once.</p>
+      <p>Only a complete task can earn timing credit. Finishing on time earns full credit. During a stated grace period, timing credit falls linearly to zero at takeover. The ten-minute window in the interactive example is illustrative. Each task sets its own deadline.</p>
+      <h3>Proposed benchmark score</h3>
+      <p>Average task scores by type within a complete week. Direct requests specify an action, goal-oriented tasks leave the method to the robot, and ongoing responsibilities require continued care. Failed tasks count, including those blocked by the robot. A type that the week does not test is marked N/A.</p>
+      <p>For each type, average the scheduled valid runs within a week, then weight each week that tests it equally. Overall is the cube root of the product of the three unrounded type scores. It requires all three types. Report skill and cross-day results separately.</p>
+      <h3>Comparing runs</h3>
+      <p>Keep one robot, policy and configuration for the whole run. Report the robot, policy, prior exposure to this home and choices for gift flavor, camera return, loan, pickup and heating. A partial run has no overall score.</p>
+      <h3>About this preview</h3>
+      <p>The benchmark code and evaluation protocol are still in development. HEPTA is not accepting submissions yet. We plan to open submissions in January 2027.</p>
+      <p>Week 01 is a simulated household scenario. Footage comes from controlled motion tests and staged physical checks. The opening uses a smoothed replay for the G1 pickup. Its countertop, desk and microwave examples use pelvic support. The walking example uses a free base. These clips do not demonstrate autonomous completion of a week. This page shows the benchmark design and validation evidence. It does not run or rank submitted policies.</p>
+    </div>
+  </template>
+  <template id="policy">
+    <div class="rules">
+      <div class="overline">Developer preview <span></span> Week 01</div>
+      <h2>Connect a policy</h2>
+      <p>HEPTA is not accepting policies for evaluation yet. We plan to open submissions in January 2027.</p>
+      <p>The benchmark code and evaluation protocol are still in development. These examples may change before release. Local evaluation will require the simulated home assets and an Isaac Sim installation.</p>
+      <h3>Start a week</h3>
+      <p>Keep one policy instance across all seven days. On the evaluator side, supply the policy, the authorized scene folder and a fresh output directory.</p>
+      <pre><code>week_run.evaluate(
+    policy, folder, output,
+    robot="r1pro",
+    sensor_factory=Eyes,
+)</code></pre>
+      <h3>Observe and act</h3>
+      <p>A serial policy takes one observation packet and returns one motor command or tool request. For concurrent inference, implement <code>run_day(port)</code>. Call <code>port.recv()</code> for the latest observation and unread messages, then use <code>port.send(action)</code> to apply one command. The clock continues while the model thinks.</p>
+      <h3>Remember a future commitment</h3>
+      <p>A robot can set an alarm on Tuesday for Saturday’s departure. The alarm survives overnight. The family can still change the plan.</p>
+      <pre><code>port.send({"set_alarm": {
+    "id": "park",
+    "day": "Saturday",
+    "time": "08:15"
+}})</code></pre>
+      <h3>Keep the evaluation separate</h3>
+      <p>Give the policy only its public observation stream. Keep output archives, private schedules, review images and scores on the evaluator side. Report any training or tuning on Week 01 alongside the results.</p>
+      <button class="textbtn" data-modal="protocol">Read the draft protocol <svg><use href="#forward"/></svg></button>
+    </div>
+  </template>
+  <noscript>Enable JavaScript to explore the week, task graph and simulation footage.</noscript>
+
+</body>
+</html>
