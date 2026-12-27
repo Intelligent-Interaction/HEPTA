@@ -144,7 +144,14 @@ function robot(name){
     else cancelAnimationFrame(token);
   };
   still.onload=()=>{if(first)paintViews(still,0)};
-  still.src=file(name+'-views.jpg');
+  const stillView=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return;
+    stillView.disconnect();
+    if(player===sensorPlayer && first)still.src=file(name+'-views.jpg');
+  },{rootMargin:'480px 0px'});
+  stillView.observe(sensorBox);
+  const stop=cancelDraw;
+  cancelDraw=()=>{stillView.disconnect();stop()};
   if(hasCallback)token=player.requestVideoFrameCallback(draw);
   else player.addEventListener('playing',()=>{cancelDraw();draw()});
   player.src=file(name+'-views.mp4');
@@ -308,7 +315,7 @@ function openModal(title,content,kind,source){
 function play(key,source) {
   if(key==='film'){
     openModal('Inside HEPTA',
-      '<video controls playsinline aria-label="Inside HEPTA" src="'+file('film.mp4')+'"></video>'+
+      '<video controls playsinline aria-label="Inside HEPTA" poster="'+file('film.jpg')+'" src="'+presentationFile('film')+'"><track kind="captions" srclang="en" label="English" src="'+file('film.en.vtt')+'"></video>'+
       '<p>Simulated tasks with scripted robot movements and synthetic voices.</p>',
       'cinema reel',source);
     // Keep playback in the click handler so browsers allow the original soundtrack.
@@ -521,7 +528,7 @@ const closingScene=document.querySelector('.invitation');
 let inkTimer=0,inkTime=0;
 function sampleTags(){
  inkTimer=0;
- if(document.hidden)return;
+ if(document.hidden||$('modal').open)return;
  const items=navTags.map(el=>[el,el.getBoundingClientRect()]).filter(([,r])=>r.width);
  const darkBoxes=[hero,closingScene].map(el=>el.getBoundingClientRect());
  const media=all('main video:not(.viewSource),main img:not(.studio-portrait)').map(el=>[el,el.getBoundingClientRect()]).filter(([el,r])=>r.width&&r.right>0&&r.left<innerWidth&&!el.closest(".story[inert]")&&r.bottom>0&&r.top<80&&!el.closest('dialog')&&(el.videoWidth||el.naturalWidth));
@@ -570,5 +577,6 @@ function queueInk(){
 }
 for(const kind of ['scroll','resize','pageshow'])window.addEventListener(kind,queueInk,{passive:true});
 document.addEventListener('visibilitychange',queueInk);
+$('modal').addEventListener('close',queueInk);
 document.fonts.ready.then(queueInk);
 sampleTags();

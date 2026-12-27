@@ -11,11 +11,11 @@ This repository hosts the public website. Week 01 follows a family preparing for
 The site uses plain HTML, CSS and JavaScript. Download the versioned videos once with the GitHub CLI and start a static server.
 
 ```sh
-gh release download site-media-01 --repo Intelligent-Interaction/HEPTA --pattern '*.mp4' --dir site/media
+gh release download site-media-02 --repo Intelligent-Interaction/HEPTA --pattern '*.mp4' --dir site/media
 python -m http.server 8000 --directory site
 ```
 
-Open [the local site](http://localhost:8000/). The full film plays with sound when you select **Watch video**.
+Open [the local site](http://localhost:8000/). Select **Watch video** for the 158-second Edit 06 film with audio and optional English captions. The site serves 4K on larger screens and 1080p on smaller screens. Some silent demonstration loops use motion interpolation for smoother playback. The evaluation runs on the original simulation states.
 
 ## Publish
 

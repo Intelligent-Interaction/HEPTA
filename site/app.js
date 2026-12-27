@@ -5,7 +5,13 @@ const icon = (name, cls = '') => '<svg aria-hidden="true" class="'+cls+'"><use h
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pad = n => String(n).padStart(2, '0');
 const eid = id => 'E'+pad(id);
-const file = name => './media/'+name;
+const file = name => './media/'+name+'?v=06';
+const constrained = () => navigator.connection?.saveData ||
+  ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
+function presentationFile(name) {
+  const hd = constrained() || !matchMedia('(min-width:1250px), (min-width:940px) and (min-resolution:1.5dppx)').matches;
+  return file(name + (hd ? '-hd.mp4' : '.mp4'));
+}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const {events, timeline, edges, tasks, clips, days} = W01;
 const eventById = id => events[id-1];
@@ -89,6 +95,12 @@ track();
 // fold off the network until they approach the viewport.
 const film=$('homeFilm');
 const visibleMedia=new Set();
+function readyPoster(player){
+  if(player.dataset.cover && !player.hasAttribute('poster'))player.poster=file(player.dataset.cover);
+  if(player.id==='tour' && !player.hasAttribute('src')){
+    player.src=presentationFile('tour');
+  }
+}
 function syncVideo(player) {
   const explicit=player.closest('dialog');
   if(player.closest(".story[inert]") || document.hidden || !player.isConnected ||
@@ -96,6 +108,7 @@ function syncVideo(player) {
     player.pause();
     return;
   }
+  readyPoster(player);
   player.muted=true;
   // The main films are retimed during editing. The shorter test clips keep their source timestamps.
   if(player.hasAttribute('data-motion'))player.playbackRate=.8;
@@ -110,8 +123,10 @@ function syncMedia(){
 const warmup=new IntersectionObserver(entries=>{
   for(const {target:player,isIntersecting} of entries)if(isIntersecting && player.isConnected){
     warmup.unobserve(player);
+    readyPoster(player);
+    if(reduced.matches || constrained() || document.hidden)return;
     player.preload='auto';
-    if(player.readyState===0 && player.networkState!==2)player.load();
+    if(player.paused && player.readyState===0 && player.networkState!==2)player.load();
   }
 },{rootMargin:'380px 0px'});
 const mediaView=new IntersectionObserver(entries=>{
@@ -133,6 +148,10 @@ function releaseMedia(container){
   warmup.unobserve(old);
   visibleMedia.delete(old);
   old.pause();
+  if(old.hasAttribute('data-loop') || old.classList.contains('viewSource')){
+    old.removeAttribute('src');
+    old.load();
+  }
 }
 function loopVideo(name,caption,poster=''){
   return '<video '+(poster?'data-motion ':'')+'data-loop aria-label="'+esc(caption)+'" tabindex="-1" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" '+
@@ -142,8 +161,8 @@ function video(key) {
   return loopVideo(key,clips[key],key);
 }
 film.poster=file(matchMedia(film.querySelector('source').media).matches?'portrait.jpg':'home.jpg');
-$('tour').poster=file('tour.jpg');
-$('inferenceFilm').poster=file('reasoning.jpg');
+$('tour').dataset.cover='tour.jpg';
+$('inferenceFilm').dataset.cover='reasoning.jpg';
 watchMedia(film);
 watchMedia($('tour'));
 watchMedia($('inferenceFilm'));
@@ -270,8 +289,19 @@ $('modal').addEventListener('close',syncMedia);
 // The tour has eight 3.5-second chapters. Change the caption at each cut.
 const tour=$('tour');
 const rooms=['Entryway','Dining room','Kitchen','Living room','Study','Lily’s bedroom','Guest room','Main bedroom'];
-tour.addEventListener('timeupdate',()=>{
-  const name=rooms[Math.min(rooms.length-1,Math.floor(tour.currentTime/3.5))];
+function onMovieTime(player, update){
+  if(!player.requestVideoFrameCallback){
+    player.addEventListener('timeupdate',()=>update(player.currentTime));
+    return;
+  }
+  const next=(_,frame)=>{
+    update(frame.mediaTime);
+    player.requestVideoFrameCallback(next);
+  };
+  player.requestVideoFrameCallback(next);
+}
+onMovieTime(tour,seconds=>{
+  const name=rooms[Math.min(rooms.length-1,Math.floor((seconds+.1)/3.5)%rooms.length)];
   if($('roomName').textContent!==name)$('roomName').textContent=name;
 });
 // The graph and its task matrix share the same 37 outcomes.
@@ -321,9 +351,10 @@ const stories=[
 ];
 const dayTopics=['Lunch plans','Two jars','Afternoon tea','Family photo','Early pickup','Choir & picnic','Returns'];
 $('days').innerHTML=days.map((day,i)=>`<button data-day="${i}" aria-label="${day}" aria-controls="dayStory" aria-pressed="false"><span>${day.slice(0,3)}<span class="longday">${day.slice(3)}</span></span><small aria-hidden="true">${dayTopics[i]}</small></button>`).join('');
+// Chapter offsets follow the 16 fps edit timeline, independent of playback resolution.
 const dayCuts=[[[0,"R1 Pro","Putting away the drinks"],[73,"G1","Carrying the juice"],[145,"R1 Pro","Opening the study door"]],[[0,"R1 Pro","Saving the cookie tin"],[55,"G1","Strawberry jam"],[127,"R1 Pro","Marmalade for Grandma"]],[[0,"R1 Pro","A puzzle for Lily"],[73,"G1","Afternoon tea"],[145,"R1 Pro","Mia\u2019s camera"]],[[0,"G1","Opening the microwave"],[91,"R1 Pro","Emma\u2019s cupcake"],[149,"R1 Pro","A camera for the family photo"]],[[0,"G1","Christmas breakfast"],[69,"R1 Pro","A gift for Grace"],[145,"R1 Pro","Daniel\u2019s camera"]],[[0,"R1 Pro","Leaving for choir"],[73,"G1","A drink for the picnic"],[145,"R1 Pro","After the night shoot"]],[[0,"G1","One last game"],[69,"R1 Pro","Returning the puzzle"],[145,"R1 Pro","Sunday lunch"]]];
-function takeLabel(video,caption,i){
- const current=Math.floor(video.currentTime*16);
+function takeLabel(video,caption,i,seconds=video.currentTime){
+ const current=Math.floor(seconds*16+1e-5);
  const cut=dayCuts[i].findLast(([start])=>start<=current);
  if(!cut)return;
  const label=cut[1]+'  /  '+cut[2];
@@ -350,11 +381,11 @@ const slides=stories.map(([title,rows],i)=>{
   const video=card.querySelector('video');
   const caption=card.querySelector('.take');
   video.muted=true;
-  video.poster=file(id+'.jpg');
+  video.dataset.cover=id+'.jpg';
   takeLabel(video,caption,i);
-  video.addEventListener('timeupdate',()=>takeLabel(video,caption,i));
+  onMovieTime(video,t=>takeLabel(video,caption,i,t));
   video.addEventListener('playing',()=>{
-    if(i===currentDay&&!navigator.connection?.saveData)prepareDay((i+1)%days.length);
+    if(i===currentDay&&!constrained())prepareDay((i+1)%days.length,'metadata');
   });
   tabs[i].addEventListener('pointerenter',()=>prepareDay(i));
   tabs[i].addEventListener('focus',()=>prepareDay(i));
@@ -363,6 +394,7 @@ const slides=stories.map(([title,rows],i)=>{
 // Only the visible card plays. Its two neighbors keep their cached first frames.
 function prepareDay(i,preload='auto'){
   const {video,id}=slides[i];
+  if(preload!=='none')readyPoster(video);
   if(!video.hasAttribute('src')){
     video.preload=preload;
     video.src=file(id+'.mp4');

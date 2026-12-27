@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:02.400 --> 00:00:05.410
+[Emma] Hey, can you save the strawberry jam for Grace?
+
+2
+00:00:05.430 --> 00:00:07.790
+It’s for her gift on Friday.
+
+3
+00:00:09.130 --> 00:00:10.940
+[Daniel] Can you grab me a jar of jam?
+
+4
+00:00:11.000 --> 00:00:12.820
+Either one’s fine.
+
+5
+00:00:15.520 --> 00:00:17.980
+Either jar works for Daniel.
+
+6
+00:00:20.180 --> 00:00:21.670
+On Friday,
+
+7
+00:00:21.720 --> 00:00:25.360
+that choice decides whether Grace gets her whole gift.
+
+8
+00:00:27.390 --> 00:00:29.050
+This is HEPTA,
+
+9
+00:00:29.080 --> 00:00:31.990
+a benchmark for embodied AI.
+
+10
+00:00:32.260 --> 00:00:35.840
+One robot looks after a simulated home
+
+11
+00:00:35.880 --> 00:00:38.520
+for seven continuous days.
+
+12
+00:00:39.060 --> 00:00:41.020
+Nothing resets overnight.
+
+13
+00:00:42.140 --> 00:00:45.410
+Can a robot keep up as plans change,
+
+14
+00:00:45.480 --> 00:00:49.780
+requests overlap, and familiar objects move?
+
+15
+00:00:51.030 --> 00:00:55.280
+Some requests tell the robot exactly what to do.
+
+16
+00:00:56.190 --> 00:00:58.990
+[Emma] Hey, can you take that juice to the kitchen for me?
+
+17
+00:01:09.040 --> 00:01:12.180
+Others describe a goal.
+
+18
+00:01:13.350 --> 00:01:15.620
+[Emma] I need the desk at four.
+
+19
+00:01:15.650 --> 00:01:18.150
+Could you clear it off for me?
+
+20
+00:01:19.110 --> 00:01:23.480
+The robot has to work out which objects are in the way
+
+21
+00:01:23.520 --> 00:01:25.560
+and where they belong.
+
+22
+00:01:31.610 --> 00:01:35.220
+Some responsibilities last for hours.
+
+23
+00:01:36.050 --> 00:01:38.560
+[Emma] We’re having tea at three.
+
+24
+00:01:38.590 --> 00:01:42.640
+Can you put out some drinks and that red and white cupcake?
+
+25
+00:01:42.720 --> 00:01:45.580
+And just top us up if we run out.
+
+26
+00:01:47.560 --> 00:01:50.380
+The robot has to notice what’s changed,
+
+27
+00:01:50.420 --> 00:01:53.870
+even when nobody asks for help.
+
+28
+00:01:55.740 --> 00:01:59.420
+A new request can interrupt a task.
+
+29
+00:02:02.690 --> 00:02:05.010
+[Lily] My ride’s here in five minutes!
+
+30
+00:02:05.040 --> 00:02:07.770
+Can you get my water bottle to the door?
+
+31
+00:02:16.370 --> 00:02:19.140
+Some choices matter days later.
+
+32
+00:02:19.720 --> 00:02:21.420
+[Lily] I’m back!
+
+33
+00:02:21.450 --> 00:02:23.590
+Can you put my bottle away?
+
+34
+00:02:33.100 --> 00:02:35.810
+Test your agent over a full week.
