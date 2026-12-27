@@ -27,7 +27,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download site-media-02 --repo "$GITHUB_REPOSITORY" --pattern '*.mp4' --dir site/media
+          gh release download site-tour-03 --repo "$GITHUB_REPOSITORY" --pattern 'tour*.mp4' --dir site/media
+          gh release download site-media-02 --repo "$GITHUB_REPOSITORY" --pattern '*.mp4' --dir site/media --skip-existing
           sha256sum --check videos.sha256
       - uses: actions/upload-pages-artifact@v4
         with:

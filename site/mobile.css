@@ -1149,3 +1149,7 @@ main #get-started.invitation{padding-bottom:max(6.5svh,65px)}
   .clock-pair{font-size:12px;gap:6px}
   .clock-pair b{gap:4px}
 }
+
+#roomName{display:inline-flex;align-items:center;gap:.78em;white-space:nowrap;line-height:1.35;background-color:rgba(12,16,22,.42)}
+#tourTime{font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1.05;padding-left:.78em;border-left:1px solid #ffffff69}
+@media(max-width:480px){#roomName{padding:7px 14px;font-size:13px}}

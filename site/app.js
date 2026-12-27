@@ -5,7 +5,7 @@ const icon = (name, cls = '') => '<svg aria-hidden="true" class="'+cls+'"><use h
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pad = n => String(n).padStart(2, '0');
 const eid = id => 'E'+pad(id);
-const file = name => './media/'+name+'?v=06';
+const file = name => './media/'+name+(name.startsWith('tour')?'?v=winter03':'?v=06');
 const constrained = () => navigator.connection?.saveData ||
   ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
 function presentationFile(name) {
@@ -286,9 +286,9 @@ reduced.addEventListener('change',syncMedia);
 document.addEventListener('visibilitychange',syncMedia);
 $('modal').addEventListener('close',syncMedia);
 
-// The tour has eight 3.5-second chapters. Change the caption at each cut.
+// Each matched pair uses two 72-frame exposures at 30 fps.
 const tour=$('tour');
-const rooms=['Entryway','Dining room','Kitchen','Living room','Study','Lily’s bedroom','Guest room','Main bedroom'];
+const rooms=['Living room','Kitchen','Dining room','Study','Lily’s bedroom','Guest room','Main bedroom','Entryway'];
 function onMovieTime(player, update){
   if(!player.requestVideoFrameCallback){
     player.addEventListener('timeupdate',()=>update(player.currentTime));
@@ -300,10 +300,19 @@ function onMovieTime(player, update){
   };
   player.requestVideoFrameCallback(next);
 }
-onMovieTime(tour,seconds=>{
-  const name=rooms[Math.min(rooms.length-1,Math.floor((seconds+.1)/3.5)%rooms.length)];
-  if($('roomName').textContent!==name)$('roomName').textContent=name;
-});
+function showTourTime(seconds) {
+  const shot=Math.min(rooms.length*2-1,Math.floor((seconds+1e-5)*30/72));
+  const room=rooms[Math.floor(shot/2)];
+  const hour=shot%2 ? '20:00' : '10:00';
+  const clock=$('tourTime');
+  if($('tourRoom').textContent!==room)$('tourRoom').textContent=room;
+  if(clock.textContent!==hour){
+    clock.dateTime=hour;
+    clock.textContent=hour;
+  }
+}
+onMovieTime(tour,showTourTime);
+tour.addEventListener('seeked',()=>showTourTime(tour.currentTime));
 // The graph and its task matrix share the same 37 outcomes.
 const stories=[
   ['A change at lunch',[
