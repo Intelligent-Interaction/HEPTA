@@ -5,7 +5,7 @@ const icon = (name, cls = '') => '<svg aria-hidden="true" class="'+cls+'"><use h
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pad = n => String(n).padStart(2, '0');
 const eid = id => 'E'+pad(id);
-const file = name => './media/'+name+(name.startsWith('tour')?'?v=winter03':'?v=06');
+const file = name => './media/'+name+(name.startsWith('tour')?'?v=snow04':'?v=06');
 const constrained = () => navigator.connection?.saveData ||
   ['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType);
 function presentationFile(name) {
