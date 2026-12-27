@@ -11,7 +11,7 @@ This repository hosts the public website. Week 01 follows a family preparing for
 The site uses plain HTML, CSS and JavaScript. Download the versioned videos once with the GitHub CLI and start a static server.
 
 ```sh
-gh release download site-tour-04 --repo Intelligent-Interaction/HEPTA --pattern 'tour*.mp4' --dir site/media
+gh release download site-tour-05 --repo Intelligent-Interaction/HEPTA --pattern 'tour*.mp4' --dir site/media
 gh release download site-media-02 --repo Intelligent-Interaction/HEPTA --pattern '*.mp4' --dir site/media --skip-existing
 python -m http.server 8000 --directory site
 ```
